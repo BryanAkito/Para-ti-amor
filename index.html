@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+<style>
+body{
+  margin:0;
+  background:#f4e6d8;
+  overflow:hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+canvas{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.texto{
+  position:absolute;
+  left:6%;
+  top:18%;
+  width:35%;
+  color:#333;
+  font-size:18px;
+  line-height:1.6;
+}
+
+#contador{
+  margin-top:20px;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="texto">
+  <p><strong>Para el amor de mi vida:</strong></p>
+  <p>Si pudiera elegir un lugar seguro, sería a tu lado.</p>
+  <p>Cuanto más tiempo estoy contigo más te amo.</p>
+  <p><strong>I Love You ❤️</strong></p>
+
+  <div id="contador"></div>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let hearts = [];
+let t = 0;
+
+// ❤️ Función matemática de corazón
+function heartFunction(t){
+  let x = 16*Math.pow(Math.sin(t),3);
+  let y = 13*Math.cos(t)
+        -5*Math.cos(2*t)
+        -2*Math.cos(3*t)
+        -Math.cos(4*t);
+  return {x:x, y:y};
+}
+
+// 🌳 Dibujar tronco
+function drawTrunk(){
+  ctx.fillStyle="#8b4513";
+  ctx.fillRect(canvas.width/2 - 15, canvas.height - 200, 30, 200);
+}
+
+// ❤️ Dibujar corazones
+function drawHearts(){
+  ctx.fillStyle="red";
+  hearts.forEach(h=>{
+    ctx.font = h.size + "px Arial";
+    ctx.fillText("❤", h.x, h.y);
+  });
+}
+
+// Animación
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  drawTrunk();
+
+  if(t < Math.PI*2){
+    let pos = heartFunction(t);
+    hearts.push({
+      x: canvas.width/2 + pos.x*12,
+      y: canvas.height - 220 - pos.y*12,
+      size: Math.random()*15 + 10
+    });
+    t += 0.05;
+  }
+
+  drawHearts();
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+
+// ⏳ CONTADOR DESDE 06/03/2022
+const fechaInicio = new Date(2022,2,6);
+
+function actualizar(){
+  const ahora = new Date();
+  let diff = ahora - fechaInicio;
+
+  let segundos = Math.floor(diff/1000)%60;
+  let minutos = Math.floor(diff/1000/60)%60;
+  let horas = Math.floor(diff/1000/60/60)%24;
+  let dias = Math.floor(diff/1000/60/60/24);
+
+  document.getElementById("contador").innerHTML =
+  "Mi amor por ti comenzó hace:<br>" +
+  dias+" días "+
+  horas+" horas "+
+  minutos+" minutos "+
+  segundos+" segundos";
+}
+
+setInterval(actualizar,1000);
+</script>
+
+</body>
+</html>
